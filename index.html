@@ -2037,8 +2037,7 @@ try{orrery=(()=>{
     const dt=last?Math.min(50,now-last):16;last=now;speed+=(target-speed)*.06;t+=dt*speed;
     const grow=reduce?1:Math.min(1,(now-born)/2200),ease=1-Math.pow(1-grow,3);
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-    ORDER.forEach((cl,i)=>{const rr=R*RF[cl];ctx.beginPath();ctx.ellipse(cx,cy,rr,rr*ys,0,0,Math.PI*2);ctx.strokeStyle="rgba(232,229,240,.09)";ctx.lineWidth=1;ctx.stroke();
-      const left=i%2===1;ctx.font="10px 'JetBrains Mono', monospace";ctx.fillStyle=COL[cl];ctx.globalAlpha=.75;ctx.textAlign=left?"right":"left";ctx.fillText(cl,left?cx-rr-6:cx+rr+6,cy+(W<700&&Math.floor(i/2)%2===1?14:3));ctx.textAlign="left";ctx.globalAlpha=1});
+    ORDER.forEach((cl,i)=>{const rr=R*RF[cl];ctx.beginPath();ctx.ellipse(cx,cy,rr,rr*ys,0,0,Math.PI*2);ctx.strokeStyle="rgba(232,229,240,.09)";ctx.lineWidth=1;ctx.stroke()});
     const back=[],front=[];
     bodies.forEach(b=>{const rf=RF[b.cl],w=0.00002/Math.pow(rf,1.5),a=b.a0+(reduce?0:t*w),rr=R*rf*ease;
       b.x=cx+Math.cos(a)*rr;b.y=cy+Math.sin(a)*rr*ys;b.z=Math.sin(a);(b.z<0?back:front).push(b)});
