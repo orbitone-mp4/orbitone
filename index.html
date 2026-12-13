@@ -468,9 +468,43 @@ footer strong{color:var(--ink);font-weight:400}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* overhaul: a night sky you travel through */
+.space{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;display:block}
+.hero.full{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.hero.full>.wrap{flex:1;display:flex;flex-direction:column;width:100%;box-sizing:border-box}
+.hero.full .hero-inner{flex:1;align-content:center;padding-block:clamp(30px,6vh,70px) clamp(70px,14vh,140px)}
+.newest{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:8px 14px;border:1px solid rgba(232,229,240,.12);border-radius:999px;background:rgba(5,6,12,.35);backdrop-filter:blur(6px);text-decoration:none;color:var(--ink);max-width:min(92vw,560px)}
+.newest .nd{width:7px;height:7px;border-radius:50%;background:var(--nova);box-shadow:0 0 10px var(--nova);flex:none;animation:ndpulse 2.4s ease-in-out infinite}
+@keyframes ndpulse{50%{opacity:.35;box-shadow:0 0 2px var(--nova)}}
+.newest .nl{font-family:var(--f-meta);font-size:11px;letter-spacing:.14em;color:var(--muted);flex:none}
+.newest .nt{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.newest:hover{border-color:var(--nova)}
+.dest{display:flex;justify-content:center;gap:clamp(18px,7vw,90px);margin-top:clamp(26px,7vh,70px);position:relative;z-index:1;flex-wrap:wrap}
+.dest a{display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--ink);min-width:110px}
+.dest .ds{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 2px var(--c);transition:transform .5s ease,box-shadow .5s ease}
+.dest span{font-family:var(--f-pixel);font-size:12px;letter-spacing:.24em;white-space:nowrap;text-shadow:0 1px 10px rgba(7,8,13,.55)}
+.dest small{font-family:var(--f-meta);font-size:11px;color:rgba(232,229,240,.72);letter-spacing:.04em;text-shadow:0 1px 8px rgba(7,8,13,.6)}
+.dest a:hover .ds,.dest a:focus-visible .ds{transform:scale(1.7);box-shadow:0 0 26px 6px var(--c)}
+.dest a:hover span,.dest a:focus-visible span{color:var(--c);text-shadow:0 0 12px var(--c)}
+#viewArchive{transition:opacity .35s ease}
+#viewArchive #archive{padding-top:clamp(28px,5vw,56px)}
+#viewArchive .orrery canvas{min-height:min(62vh,620px)}
+#viewRooms .doors-sec{padding-block:clamp(36px,6vw,70px) 10px}
+#viewRooms .rooms-intro{padding-top:10px;border-top:0!important}
+#viewRooms .rooms-intro .room-links{justify-content:center}
+#viewRooms.one>section{display:none}
+#viewRooms.one>section.on{display:block}
+#viewRooms:not(.one)>section:not(.doors-sec):not(.rooms-intro){display:none}
+.walk{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:clamp(30px,5vw,48px);padding-top:18px;border-top:1px solid var(--line)}
+.walk a{font-family:var(--f-meta);font-size:12px;letter-spacing:.08em;color:var(--muted);text-decoration:none}
+.walk a:hover{color:var(--ink)}
+.walk .all{font-family:var(--f-pixel);font-size:11px;letter-spacing:.2em}
+@media (max-width:560px){.bar nav{gap:12px}.bar nav a{font-size:11px}.bar nav a[href="#home"]{display:none}.dest{gap:10px}.dest a{min-width:0;flex:1}.dest span{font-size:10px;letter-spacing:.12em}.dest small{display:none}.newest .nl{display:none}}
 </style>
 </head>
 <body>
+<canvas id="space" class="space" aria-hidden="true"></canvas>
 
 
 <div class="intro" id="intro" role="dialog" aria-label="orbitone.">
@@ -480,7 +514,7 @@ footer strong{color:var(--ink);font-weight:400}
 </div>
 <script>setTimeout(function(){var i=document.getElementById("intro");if(i&&!i.dataset.run)i.hidden=true},3500);</script>
 
-<header class="hero" id="heroHome">
+<header class="hero full" id="heroHome">
   <div class="sky" id="sky" aria-hidden="true"><i></i><i></i><canvas id="skyStars"></canvas></div>
   <div class="planet" id="planetBox"><button class="planet-hit" id="planet" type="button" aria-label="wake the planet" aria-pressed="false"></button></div>
   <div class="wrap">
@@ -488,6 +522,7 @@ footer strong{color:var(--ink);font-weight:400}
       <span class="pixel glitch">orbitone.</span>
       <nav aria-label="sections">
         <a href="#home">home</a>
+        <a href="#archive">the archive</a>
         <a href="#rooms">the rooms</a>
         <a href="#about">about</a>
       </nav>
@@ -498,6 +533,12 @@ footer strong{color:var(--ink);font-weight:400}
       <div class="cta">
         <button class="btn solid" id="enterRoom" type="button">i just need to rest</button>
       </div>
+      <a class="newest" id="newest" href="https://www.youtube.com/@orbitone.mp4/videos" target="_blank" rel="noopener"><i class="nd" aria-hidden="true"></i><span class="nl">newest signal</span><span class="nt" id="newestT"></span></a>
+      <nav class="dest" aria-label="where to go">
+        <a href="#archive" style="--c:var(--nova)"><i class="ds" aria-hidden="true"></i><span>the archive</span><small>every entry, every era</small></a>
+        <a href="#rooms" style="--c:var(--mars)"><i class="ds" aria-hidden="true"></i><span>the rooms</span><small>sixteen places to stay</small></a>
+        <a href="#about" style="--c:var(--luna)"><i class="ds" aria-hidden="true"></i><span>about</span><small>the planets and me</small></a>
+      </nav>
     </div>
   </div>
 </header>
@@ -508,6 +549,7 @@ footer strong{color:var(--ink);font-weight:400}
       <a class="pixel glitch home" href="#home">orbitone.</a>
       <nav aria-label="sections">
         <a href="#home">home</a>
+        <a href="#archive">the archive</a>
         <a href="#rooms">the rooms</a>
         <a href="#about">about</a>
       </nav>
@@ -517,6 +559,10 @@ footer strong{color:var(--ink);font-weight:400}
 
 <main>
 <div id="viewHome">
+
+
+</div>
+<div id="viewArchive" hidden>
   <section id="archive">
     <div class="wrap">
       <div class="head">
@@ -554,13 +600,14 @@ footer strong{color:var(--ink);font-weight:400}
       </div>
     </div>
   </section>
-
+</div>
+<div id="viewRooms" hidden>
   <section id="doors" class="doors-sec">
     <div class="wrap">
       <div class="head">
         <h2>the rooms</h2>
       </div>
-      <a class="door master" href="#rooms" aria-label="enter the rooms">
+      <a class="door master" href="#room" aria-label="walk into the first room">
         <span class="frame"><span class="glimpse" aria-hidden="true"><span class="dgl g-quiet" style="animation-delay:0s"></span><span class="dgl g-ball" style="animation-delay:-45s"></span><span class="dgl g-loom" style="animation-delay:-42s"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".7"><line x1="88.0" y1="50.0" x2="88.0" y2="50.0"/><line x1="86.7" y1="59.8" x2="40.2" y2="86.7"/><line x1="82.9" y1="69.0" x2="17.1" y2="31.0"/><line x1="76.9" y1="76.9" x2="76.9" y2="23.1"/><line x1="69.0" y1="82.9" x2="69.0" y2="82.9"/><line x1="59.8" y1="86.7" x2="13.3" y2="59.8"/><line x1="50.0" y1="88.0" x2="50.0" y2="12.0"/><line x1="40.2" y1="86.7" x2="86.7" y2="59.8"/><line x1="31.0" y1="82.9" x2="31.0" y2="82.9"/><line x1="23.1" y1="76.9" x2="23.1" y2="23.1"/><line x1="17.1" y1="69.0" x2="82.9" y2="31.0"/><line x1="13.3" y1="59.8" x2="59.8" y2="86.7"/><line x1="12.0" y1="50.0" x2="12.0" y2="50.0"/><line x1="13.3" y1="40.2" x2="59.8" y2="13.3"/><line x1="17.1" y1="31.0" x2="82.9" y2="69.0"/><line x1="23.1" y1="23.1" x2="23.1" y2="76.9"/><line x1="31.0" y1="17.1" x2="31.0" y2="17.1"/><line x1="40.2" y1="13.3" x2="86.7" y2="40.2"/><line x1="50.0" y1="12.0" x2="50.0" y2="88.0"/><line x1="59.8" y1="13.3" x2="13.3" y2="40.2"/><line x1="69.0" y1="17.1" x2="69.0" y2="17.1"/><line x1="76.9" y1="23.1" x2="76.9" y2="76.9"/><line x1="82.9" y1="31.0" x2="17.1" y2="69.0"/><line x1="86.7" y1="40.2" x2="40.2" y2="13.3"/><circle cx="50" cy="50" r="38" opacity=".5"/></g></svg></span><span class="dgl g-rain" style="animation-delay:-39s"></span><span class="dgl g-star" style="animation-delay:-36s"></span><span class="dgl g-breath" style="animation-delay:-33s"></span><span class="dgl g-lantern" style="animation-delay:-30s"></span><span class="dgl g-tide" style="animation-delay:-27s"></span><span class="dgl g-hall" style="animation-delay:-24s"></span><span class="dgl g-pool" style="animation-delay:-21s"></span><span class="dgl g-train" style="animation-delay:-18s"></span><span class="dgl g-elev" style="animation-delay:-15s"></span><span class="dgl g-radio" style="animation-delay:-12s"></span><span class="dgl g-globe" style="animation-delay:-9s"></span><span class="dgl g-fly" style="animation-delay:-6s"></span><span class="dgl g-drive" style="animation-delay:-3s"></span></span><span class="leaf" aria-hidden="true"><i class="knob"></i><b class="plate">rooms</b></span></span>
         <span class="spill" aria-hidden="true"></span>
         <span class="dname">step inside</span>
@@ -568,15 +615,8 @@ footer strong{color:var(--ink);font-weight:400}
       </a>
     </div>
   </section>
-
-</div>
-<div id="viewRooms" hidden>
   <section class="rooms-intro">
     <div class="wrap">
-      <div class="head">
-        <h2>the rooms</h2>
-        <p>small places to stay for a while. wander in, wander out.</p>
-      </div>
       <nav class="room-links" aria-label="rooms">
         <a class="chip" href="#room">the quiet room</a>
         <a class="chip" href="#ballroom">the ball room</a>
@@ -2349,42 +2389,59 @@ try{bodyView=(()=>{
   m.addEventListener("input",draw);n.addEventListener("input",draw);draw();
 })();
 
-/* pages: home, the rooms, about */
+/* pages: home, the archive, the rooms, about. travelling between them is a short warp through the night sky */
 (()=>{
-  const home=document.getElementById("viewHome"),rooms=document.getElementById("viewRooms"),about=document.getElementById("viewAbout"),hero=document.getElementById("heroHome"),bar=document.getElementById("roomsBar");
-  const ROOMS=["rooms","room","ballroom","loom","rain","star","breath","lantern","tide","hallway","pool","train","elevator","radio","globe","fireflies","drive"],ABOUT=["about"],els=[home,rooms,about,hero,bar];
+  const home=document.getElementById("viewHome"),archive=document.getElementById("viewArchive"),rooms=document.getElementById("viewRooms"),about=document.getElementById("viewAbout"),hero=document.getElementById("heroHome"),bar=document.getElementById("roomsBar");
+  const ROOMLIST=["room","ballroom","loom","rain","star","breath","lantern","tide","hallway","pool","train","elevator","radio","globe","fireflies","drive"];
+  const ROOMS=["rooms",...ROOMLIST],els=[home,archive,rooms,about,hero,bar];
   const reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const viewOf=h=>ROOMS.includes(h)?"rooms":ABOUT.includes(h)?"about":"home";
-  const current=()=>!rooms.hidden?"rooms":!about.hidden?"about":"home";
-  const tgt=h=>h&&!["rooms","home","about"].includes(h)?document.getElementById(h):null;
-  let first=true;
-  function show(v){home.hidden=v!=="home";hero.hidden=v!=="home";rooms.hidden=v!=="rooms";about.hidden=v!=="about";bar.hidden=v==="home";window.dispatchEvent(new Event("resize"))}
-  function jump(target){if(target)target.scrollIntoView({block:"start"});else window.scrollTo(0,0)}
-  function glide(target){
-    const se=document.scrollingElement||document.documentElement;
-    const y=target?target.getBoundingClientRect().top+se.scrollTop:0;
-    if(se.scrollHeight<=window.innerHeight+2){if(target)target.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"});return}
-    if(reduce){se.scrollTop=y;return}
-    const from=se.scrollTop,dist=y-from,dur=Math.min(1100,Math.max(500,Math.abs(dist)*.6)),t0=performance.now();
-    const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-    (function tick(now){const k=Math.min(1,(now-t0)/dur);se.scrollTop=from+dist*ease(k);if(k<1)requestAnimationFrame(tick)})(t0);
-  }
+  const viewOf=h=>ROOMS.includes(h)?"rooms":h==="archive"?"archive":h==="about"?"about":"home";
+  /* each room gets a way to walk to the next one */
+  const names={};document.querySelectorAll(".room-links a").forEach(a=>names[a.getAttribute("href").slice(1)]=a.textContent.trim());
+  ROOMLIST.forEach((id,k)=>{const sec=document.getElementById(id);if(!sec)return;const host=sec.querySelector(".wrap")||sec;
+    const prev=ROOMLIST[(k+ROOMLIST.length-1)%ROOMLIST.length],next=ROOMLIST[(k+1)%ROOMLIST.length];
+    const nav=document.createElement("nav");nav.className="walk";nav.setAttribute("aria-label","walk to another room");
+    nav.innerHTML=`<a href="#${prev}">← ${names[prev]||prev}</a><a class="all" href="#rooms">all rooms</a><a href="#${next}">${names[next]||next} →</a>`;host.appendChild(nav)});
+  let last=null;
+  function show(v,h){
+    home.hidden=v!=="home";hero.hidden=v!=="home";archive.hidden=v!=="archive";rooms.hidden=v!=="rooms";about.hidden=v!=="about";bar.hidden=v==="home";
+    if(v==="rooms"){const one=ROOMLIST.includes(h);rooms.classList.toggle("one",one);rooms.querySelectorAll(":scope>section").forEach(sec=>sec.classList.toggle("on",one&&sec.id===h))}
+    document.body.dataset.page=v;window.dispatchEvent(new Event("resize"))}
   function route(){
-    const h=(location.hash||"").slice(1),v=viewOf(h),target=tgt(h);
-    if(first){first=false;show(v);if(target)requestAnimationFrame(()=>jump(target));return}
-    if(v===current()){glide(target);return}
-    if(reduce){show(v);jump(target);return}
+    const h=(location.hash||"").slice(1),v=viewOf(h),key=v==="rooms"?h||"rooms":v;
+    if(last===null||reduce){last=key;show(v,h);window.scrollTo(0,0);return}
+    if(key===last)return;last=key;
+    if(window.SPACE)SPACE.warp();
     els.forEach(x=>x.classList.add("fading"));
-    setTimeout(()=>{show(v);jump(target);requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(x=>x.classList.remove("fading"))))},350);
+    setTimeout(()=>{show(v,h);window.scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(x=>x.classList.remove("fading"))))},380);
   }
-  document.addEventListener("click",e=>{
-    const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
-    const id=a.getAttribute("href").slice(1);
-    if(viewOf(id)!==current())return;
-    e.preventDefault();a.blur();glide(tgt(id));
-  });
   window.addEventListener("hashchange",route);route();
 })();
+
+/* the night sky behind every page. it drifts slowly, and streaks when you travel */
+window.SPACE=(()=>{
+  const cv=document.getElementById("space");if(!cv||!cv.getContext)return null;const x=cv.getContext("2d");if(!x)return null;
+  const reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const COLS=["#e8e5f0","#e8e5f0","#e8e5f0","#8fd3ff","#c39af0","#fde6c4"];
+  let W=0,H=0,dpr=1,stars=[],warpT=-1,raf=0,lastT=0;
+  function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.min(260,W*H/5200));stars=[];for(let i=0;i<n;i++)stars.push({x:Math.random()*2-1,y:Math.random()*2-1,z:.2+Math.random()*.8,r:.4+Math.random()*1.1,c:COLS[(Math.random()*COLS.length)|0],p:Math.random()*6.28})}
+  function frame(t){raf=0;const dt=lastT?Math.min(.05,(t-lastT)/1000):.016;lastT=t;x.clearRect(0,0,W,H);
+    const cx=W/2,cy=H/2,S=Math.max(W,H)*.62;let k=0;if(warpT>=0){k=(t-warpT)/900;if(k>=1){warpT=-1;k=0}}
+    const boost=k>0?Math.sin(Math.PI*k):0;
+    for(const s of stars){s.x+=dt*.004*s.z;if(s.x>1)s.x-=2;
+      const px=cx+s.x*S,py=cy+s.y*S*.75,tw=.45+.55*Math.sin(t/1000*(.6+s.z)+s.p);
+      x.globalAlpha=Math.max(0,.55*tw*s.z+boost*.4);x.fillStyle=s.c;x.strokeStyle=s.c;
+      if(boost>.02){const dx=px-cx,dy=py-cy,L=boost*60*s.z;const d=Math.hypot(dx,dy)||1;x.lineWidth=s.r;x.beginPath();x.moveTo(px,py);x.lineTo(px+dx/d*L,py+dy/d*L);x.stroke()}
+      else{x.beginPath();x.arc(px,py,s.r*(.6+.4*s.z),0,6.283);x.fill()}}
+    x.globalAlpha=1;if(!document.hidden)raf=requestAnimationFrame(frame)}
+  size();addEventListener("resize",()=>{size()});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!raf){lastT=0;raf=requestAnimationFrame(frame)}});
+  raf=requestAnimationFrame(frame);
+  return{warp(){if(reduce)return;warpT=performance.now();if(!raf)raf=requestAnimationFrame(frame)}}})();
+
+/* home: the newest signal */
+(()=>{const a=document.getElementById("newest"),t=document.getElementById("newestT"),e=ENTRIES&&ENTRIES[0];if(!a||!e)return;
+  t.textContent=`entry ${e.n||""} · ${e.t}`;if(e.id)a.href=`https://www.youtube.com/watch?v=${e.id}`})();
 
 /* the rain room */
 (()=>{
