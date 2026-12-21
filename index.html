@@ -1918,6 +1918,89 @@ const SC={
     /* a quiet snowfall */
     x.globalCompositeOperation="lighter";{const rs=rng(53);for(let i=0;i<40;i++){const mx=rs()*W,sp=5+rs()*9,yy=(rs()*H+t*sp)%H;x.fillStyle=rgba("#f6f4ff",.25+rs()*.35);x.beginPath();x.arc(mx+Math.sin(t*.5+i)*6,yy,.8+rs()*.8,0,6.283);x.fill()}}x.globalCompositeOperation="source-over";
     return{noMoon:1}},
+  phoneFog(x,C,r,t,o){const W=ART_W,H=ART_H,ph=r()*9,hz=H*.64,fl=.9+.1*Math.sin(t*2.3+ph)*Math.sin(t*.9);
+    /* thick green fog under the streetlights */
+    x.fillStyle=vGrad(x,"#0d2a1e","#2e6a51",0,hz);x.fillRect(0,0,W,H);
+    poly(x,[[0,hz],[W,hz-6],[W,H],[0,H]],vGrad(x,"#2b644e","#163b2d",hz,H));
+    /* the curb running toward us, and the sidewalk */
+    poly(x,[[0,H*.71],[W*.78,H*.94],[W*.78,H*.965],[0,H*.735]],rgba("#0b2018",.6));
+    poly(x,[[0,H*.735],[W*.78,H*.965],[W*.78,H],[0,H]],rgba("#3f7d62",.22));
+    {const rs=rng(13);for(let i=0;i<34;i++){x.fillStyle=rgba("#9ad8b8",.04+rs()*.07);x.fillRect(rs()*W,H*(.78+rs()*.22),5+rs()*12,1.5+rs()*2)}}
+    /* three streetlights fading back into the fog */
+    for(const[lx,ly,s]of[[W*.33,H*.28,.7],[W*.56,H*.21,.85],[W*.975,H*.08,1]]){x.fillStyle=rgba("#163a2c",.35*s);x.fillRect(lx-1,ly,2,hz+H*.04-ly);
+      x.globalCompositeOperation="lighter";glowAt(x,lx,ly,W*.14*s,"#5fe0aa",.28*fl);glowAt(x,lx,ly,W*.03*s,"#e2fff3",.95);x.globalCompositeOperation="source-over"}
+    /* the payphone on its post */
+    const bx=W*.735,bw=W*.15,by=H*.23,bh=H*.37,sw=Math.sin(t*.8+ph)*2;
+    x.fillStyle="#0a1c15";x.fillRect(bx+bw*.42,by+bh,W*.03,H*.94-by-bh);
+    x.fillStyle="#123126";x.fillRect(bx,by,bw,bh);x.fillStyle=rgba("#6fe8b8",.14);x.fillRect(bx,by,bw,2);x.fillStyle=rgba("#06140f",.5);x.fillRect(bx+bw-4,by,4,bh);
+    for(const[u,v,h]of[[.84,.14,.16],[.84,.38,.12],[.84,.56,.14]]){x.fillStyle=rgba("#a9c7b8",.32);x.fillRect(bx+bw*u,by+bh*v,bw*.1,bh*h)}
+    x.globalCompositeOperation="lighter";glowAt(x,bx+bw*.42,by+bh*.13,bw*.7,"#3dffb0",.32*fl);x.globalCompositeOperation="source-over";
+    x.fillStyle="#eafff5";x.font="bold 13px monospace";x.fillText("phone",bx+bw*.14,by+bh*.16);
+    x.fillStyle=rgba("#62ffc4",.85*fl);x.fillRect(bx+bw*.14,by+bh*.2,bw*.58,1.5);
+    x.fillStyle="#0a1e17";x.fillRect(bx+bw*.24,by+bh*.26,bw*.48,bh*.6);
+    x.fillStyle=rgba("#4fd9a8",.65*fl);x.fillRect(bx+bw*.32,by+bh*.34,bw*.32,bh*.06);
+    for(let i=0;i<3;i++)for(let j=0;j<4;j++){x.fillStyle=rgba("#d2f0e2",.75);x.fillRect(bx+bw*(.41+i*.06),by+bh*(.5+j*.045),2,2)}
+    x.fillStyle=rgba("#3fbf8c",.45);x.fillRect(bx+bw*.32,by+bh*.76,bw*.32,bh*.04);
+    /* the receiver, hanging off the hook */
+    x.strokeStyle="#07140f";x.lineWidth=1.2;x.beginPath();x.moveTo(bx+bw*.1,by+bh);x.quadraticCurveTo(bx+bw*.03+sw,by+bh+H*.07,bx+bw*.1+sw,by+bh+H*.11);x.stroke();
+    x.save();x.translate(bx+bw*.1+sw,by+bh+H*.135);x.rotate(.15+sw*.03);x.fillStyle="#07140f";x.fillRect(-2.5,-9,5,18);x.fillRect(-4,-10,8,3);x.fillRect(-4,7,8,3);x.restore();
+    x.globalCompositeOperation="lighter";x.save();x.translate(bx+bw*.5,H*.95);x.scale(1,.2);glowAt(x,0,0,W*.14,"#5fe0aa",.2*fl);x.restore();x.globalCompositeOperation="source-over";
+    poly(x,[[W*.88,H*.86],[W*.96,H*.85],[W*.96,H*.94],[W*.88,H*.95]],"#0f2b21");poly(x,[[W*.94,H*.84],[W,H*.83],[W,H*.93],[W*.94,H*.94]],"#0c241b");
+    /* fog drifting low */
+    for(let j=0;j<4;j++){const yy=H*(.2+j*.2)+Math.sin(t*.18+j*1.4+ph)*14;x.fillStyle=vGrad(x,"rgba(80,170,130,0)",rgba("#50aa82",.12),yy-40,yy);x.fillRect(0,yy-40,W,40);x.fillStyle=vGrad(x,rgba("#50aa82",.12),"rgba(80,170,130,0)",yy,yy+40);x.fillRect(0,yy,W,40)}
+    /* film grain */
+    {const rs=rng(Math.floor(t*12)%97+3);for(let i=0;i<900;i++){const v=rs();x.fillStyle=v<.5?rgba("#04120c",.08):rgba("#d8fff0",.06);x.fillRect(rs()*W,rs()*H,1.2,1.2)}}
+    return{noMoon:1}},
+  treeRoom(x,C,r,t,o){const W=ART_W,H=ART_H,ph=r()*9,tw=.86+.14*Math.sin(t*1.3+ph);
+    /* a dim teal bedroom with one wall open to the night */
+    x.fillStyle=vGrad(x,"#1b362f","#2e594b",0,H);x.fillRect(0,0,W,H);
+    poly(x,[[W*.1,H*.07],[W*.66,H*.07],[W*.66,H*.56],[W*.1,H*.56]],vGrad(x,"#180f24","#2d2242",H*.07,H*.56));
+    poly(x,[[W*.1,H*.56],[W*.66,H*.56],[W*.66,H*.64],[W*.1,H*.64]],vGrad(x,"#7f948c","#a9bcb2",H*.56,H*.64));
+    poly(x,[[W*.71,H*.13],[W*.9,H*.07],[W*.9,H*.93],[W*.71,H*.84]],"#1c1530");
+    x.strokeStyle=rgba("#5fd0b0",.35);x.lineWidth=3;x.beginPath();x.moveTo(W*.71,H*.84);x.lineTo(W*.71,H*.13);x.lineTo(W*.9,H*.07);x.stroke();
+    /* the tree, glowing gold in the dark */
+    const cx=W*.47,base=H*.6,th=H*.33,tw2=W*.13;
+    x.globalCompositeOperation="lighter";glowAt(x,cx,base-th*.4,W*.3,"#ffc24a",.22*tw);x.save();x.translate(cx,base+2);x.scale(1,.15);glowAt(x,0,0,W*.3,"#ffd06a",.5*tw);x.restore();x.globalCompositeOperation="source-over";
+    poly(x,[[cx,base-th],[cx+tw2/2,base],[cx-tw2/2,base]],vGrad(x,"#ffe9a0","#e8a23a",base-th,base));
+    x.globalCompositeOperation="lighter";{const rs=rng(31);for(let i=0;i<90;i++){const v=rs(),u=(rs()*2-1)*v,px=cx+u*tw2/2,py=base-th+v*th,b=.4+.6*Math.abs(Math.sin(t*(1+rs()*2)+i));x.fillStyle=rgba(rs()<.2?"#ff8a50":"#fff3c0",.5*b);x.beginPath();x.arc(px,py,.8+rs()*1.1,0,6.283);x.fill()}}
+    const sx=cx,sy=base-th-5;glowAt(x,sx,sy,18,"#fff6d8",.8*tw);x.fillStyle="#fffbe8";x.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,R=k%2?3.2:8;x.lineTo(sx+Math.cos(a)*R,sy+Math.sin(a)*R)}x.closePath();x.fill();x.globalCompositeOperation="source-over";
+    /* the bed in front, and a little lamp */
+    poly(x,[[0,H*.78],[W*.6,H*.73],[W*.68,H*.88],[W*.62,H],[0,H]],vGrad(x,"#b8c7a4","#7f9478",H*.73,H));
+    x.strokeStyle=rgba("#55684f",.45);x.lineWidth=1.5;x.beginPath();x.moveTo(W*.08,H*.9);x.quadraticCurveTo(W*.35,H*.84,W*.64,H*.9);x.stroke();
+    x.fillStyle="#d4dcbc";x.beginPath();x.ellipse(W*.17,H*.77,W*.09,H*.045,-.08,0,6.283);x.fill();x.fillStyle="#c6d0ae";x.beginPath();x.ellipse(W*.32,H*.77,W*.08,H*.05,.05,0,6.283);x.fill();
+    x.fillStyle="#4a2618";x.fillRect(W*.01,H*.8,W*.15,H*.2);x.fillStyle="#6b3b26";x.fillRect(W*.01,H*.8,W*.15,3);
+    x.fillStyle="#3a2a18";x.fillRect(W*.1,H*.71,2,H*.09);poly(x,[[W*.07,H*.63],[W*.14,H*.63],[W*.155,H*.71],[W*.055,H*.71]],"#cfc896");
+    x.globalCompositeOperation="lighter";glowAt(x,W*.105,H*.7,W*.06,"#ffd890",.18);x.globalCompositeOperation="source-over";
+    /* a soft green cast over everything, and grain */
+    x.fillStyle=rgba("#2fae86",.07);x.fillRect(0,0,W,H);
+    {const rs=rng(Math.floor(t*12)%97+5);for(let i=0;i<800;i++){const v=rs();x.fillStyle=v<.5?rgba("#081410",.07):rgba("#f0fff6",.05);x.fillRect(rs()*W,rs()*H,1.2,1.2)}}
+    return{noMoon:1}},
+  beachSign(x,C,r,t,o){const W=ART_W,H=ART_H,ph=r()*9,hz=H*.5;
+    /* nothing above the beach but black */
+    x.fillStyle="#030304";x.fillRect(0,0,W,H);
+    poly(x,[[0,hz],[W,hz-3],[W,H],[0,H]],vGrad(x,"#7d7363","#dcd0b6",hz,H));
+    x.fillStyle=vGrad(x,"rgba(3,3,4,.85)","rgba(3,3,4,0)",hz-3,hz+H*.12);x.fillRect(0,hz-3,W,H*.12+3);
+    /* waves you can't see: a faint shimmer at the edge of the dark */
+    x.globalCompositeOperation="lighter";for(let i=0;i<3;i++){const yy=hz-6-i*5,a=.035+.03*Math.sin(t*.6+i*2+ph);x.fillStyle=rgba("#cfd8e8",Math.max(0,a));x.fillRect(0,yy,W,1)}
+    glowAt(x,W*.47,H*.92,W*.55,"#fff4dc",.16);x.globalCompositeOperation="source-over";
+    /* footprints and tire tracks in the sand */
+    {const rs=rng(19);for(let i=0;i<70;i++){x.fillStyle=rgba("#5e5546",.08+rs()*.1);x.beginPath();x.ellipse(rs()*W,hz+12+rs()*(H-hz),2+rs()*5,.8+rs()*1.4,0,0,6.283);x.fill()}}
+    x.strokeStyle=rgba("#6d6352",.18);x.lineWidth=1;for(const d of[0,8]){x.beginPath();x.moveTo(0,H*.66+d);x.quadraticCurveTo(W*.3,H*.6+d,W*.6,H*.64+d);x.stroke()}
+    /* the long shadow, leaning away from the light */
+    const bx=W*.45,byy=H*.97,tx=W*.53,ty=H*.3;
+    x.fillStyle=rgba("#16110c",.7);x.beginPath();x.moveTo(bx-2,byy);x.lineTo(W*.84,H*.79);x.lineTo(W*.845,H*.8);x.lineTo(bx+3,byy+1);x.closePath();x.fill();
+    poly(x,[[W*.835,H*.795],[W*.87,H*.755],[W*.97,H*.74],[W*.94,H*.785]],rgba("#16110c",.55));poly(x,[[W*.95,H*.745],[W*.985,H*.742],[W*.96,H*.783],[W*.945,H*.784]],rgba("#3a3a5a",.35));
+    /* the sign on its leaning pole */
+    x.strokeStyle="#9aa0a6";x.lineWidth=4;x.beginPath();x.moveTo(bx,byy);x.lineTo(tx,ty);x.stroke();x.strokeStyle=rgba("#e8ecef",.6);x.lineWidth=1.2;x.beginPath();x.moveTo(bx-1,byy);x.lineTo(tx-1,ty);x.stroke();
+    x.save();x.translate(tx+3,ty-H*.1);x.rotate(.12);const sw=W*.088,sh=H*.21;
+    x.fillStyle="#f2f2f4";x.fillRect(-sw/2-2,-sh/2-2,sw+4,sh+4);x.fillStyle="#1f3f9c";x.fillRect(-sw/2,-sh/2,sw,sh);
+    x.fillStyle=rgba("#ffffff",.85);for(let i=0;i<5;i++)x.fillRect(-sw*.36,-sh*.38+i*sh*.11,sw*(.72-(i%2)*.15),2);
+    x.fillStyle=rgba("#ffffff",.5);for(let i=0;i<3;i++)x.fillRect(-sw*.36+i*sw*.26,sh*.2,sw*.18,sh*.12);
+    x.restore();
+    x.globalCompositeOperation="lighter";glowAt(x,tx+3,ty-H*.1,W*.06,"#ffffff",.06);x.globalCompositeOperation="source-over";
+    /* a little phone-flash grain */
+    {const rs=rng(Math.floor(t*10)%89+7);for(let i=0;i<600;i++){const v=rs();x.fillStyle=v<.5?rgba("#000000",.06):rgba("#ffffff",.05);x.fillRect(rs()*W,rs()*H,1.1,1.1)}}
+    return{noMoon:1}},
   library(x,C,r,t,o){const W=ART_W,H=ART_H,vx=W*(.48+r()*.04),vy=H*.44,L=room(vx,vy,150,156,1.15),ph=r()*9,info={},e=L(1),ew=e.r-e.l,eh=e.b-e.tp,lf=.88+.12*Math.sin(t*1.7+ph)*Math.sin(t*.6);
     x.fillStyle="#0c0806";x.fillRect(0,0,W,H);
     poly(x,[[0,0],[W,0],[e.r,e.tp],[e.l,e.tp]],"#160f0a");
@@ -2002,12 +2085,12 @@ const SCENE_KEYS=[[/stairwell/,"stairsVoid"],[/stair/,"stairs"],[/up there/,"sta
   [/never been/,"distant"],[/snow|winter/,"snow"],[/hill/,"hillTree"],[/edge of the world/,"cliff"],[/dream|bedroom/,"dreamWindow"],[/unburden/,"underwater"],[/heavy nights|ocean|sea\b/,"oceanMoon"],
   [/escape/,"tunnel"],[/safe here/,"lighthouse"],[/vanishing/,"vanish"],[/fulfilled|empty pool/,"emptyPool"],[/shut down/,"currents"],[/sublime|mountain/,"mountains"],[/sanctuary|ice\b|frozen/,"iceCave"],
   [/autumncore/,"autumnRays"],[/septembercore|field/,"goldenFence"],[/octobercore|forest/,"forestPath"],[/still here/,"rooftop"],[/okay|bench/,"bench"],[/hallway|corridor/,"corridor"],[/office/,"office"],[/pool/,"indoorPool"]];
-const SCENE_KEYS_ERA={nova:[[/highway|give up/,"fogHighway"],[/foggy town|rest here/,"fogRooftops"],[/snowy city|find you/,"snowCity"],[/desk|cram|one more page/,"deskGlow"],[/snowy village|i guess/,"snowVillage"],[/plaza|fountain|not tired/,"fogPlaza"],[/farm|barn|2 am/,"farmNight"],[/snowy road|headlights|right way/,"snowRoad"],[/christmas eve|old tv/,"snowTV"]],luna:[[/poolrooms/,"poolrooms"],[/library/,"library"],[/winter|snow/,"winterTown"],[/autumn/,"autumnTrees"],[/hotel/,"hotelRoom"],[/hallway|corridor/,"corridor"],[/mall/,"mallFountain"],[/office/,"office"],[/pool/,"indoorPool"],[/laundromat|laundry/,"laundromat"],[/halloween|treat or treat/,"halloween"],[/november/,"foggyPark"],[/train/,"trainCar"],[/fireplace/,"fireplaceRoom"]],europa:[[/highway|give up/,"fogHighway"],[/foggy town|rest here/,"fogRooftops"],[/snowy city|find you/,"snowCity"],[/christmas|merry/,"snowTree"],[/\bsky\b|hope|dream bright/,"hopeSign"],[/field|i can\./,"flowerHill"],[/window/,"sunWindow"],[/dreamcore|dreamy|dreaming/,"rainbowPage"],[/thanksgiving|seat for you/,"roofTurkey"]]};
+const SCENE_KEYS_ERA={nova:[[/highway|give up/,"fogHighway"],[/foggy town|rest here/,"fogRooftops"],[/snowy city|find you/,"snowCity"],[/desk|cram|one more page/,"deskGlow"],[/snowy village|i guess/,"snowVillage"],[/plaza|fountain|not tired/,"fogPlaza"],[/farm|barn|2 am/,"farmNight"],[/snowy road|headlights|right way/,"snowRoad"],[/christmas eve|old tv/,"snowTV"],[/payphone|phone booth|can't sleep/,"phoneFog"],[/after the presents|christmas bedroom/,"treeRoom"],[/night beach|park closed|the end/,"beachSign"]],luna:[[/poolrooms/,"poolrooms"],[/library/,"library"],[/winter|snow/,"winterTown"],[/autumn/,"autumnTrees"],[/hotel/,"hotelRoom"],[/hallway|corridor/,"corridor"],[/mall/,"mallFountain"],[/office/,"office"],[/pool/,"indoorPool"],[/laundromat|laundry/,"laundromat"],[/halloween|treat or treat/,"halloween"],[/november/,"foggyPark"],[/train/,"trainCar"],[/fireplace/,"fireplaceRoom"]],europa:[[/highway|give up/,"fogHighway"],[/foggy town|rest here/,"fogRooftops"],[/snowy city|find you/,"snowCity"],[/christmas|merry/,"snowTree"],[/\bsky\b|hope|dream bright/,"hopeSign"],[/field|i can\./,"flowerHill"],[/window/,"sunWindow"],[/dreamcore|dreamy|dreaming/,"rainbowPage"],[/thanksgiving|seat for you/,"roofTurkey"]]};
 const ERA_SCENES={umbra:["corridor","stairsVoid","fakeSky","field","carVoid"],proteus:["openSky","roomTV","seats","house","road","water","stairsUp","mall","void","corridorBack"],halcyon:["playground","hotelHall","fireworks","hillsRoad"],
   iris:["goldenField","distant","snow","hillTree","cliff","dreamWindow"],neptune:["underwater","oceanMoon","tunnel","lighthouse","mountains","vanish","emptyPool","iceCave","currents"],mars:["autumnRays","goldenFence","forestPath"],
   luna:["rooftop","bench","autumnTrees","oceanMoon","hills","goldenFence","house","water"],
   europa:["sunWindow","rainbowPage","roofTurkey","hopeSign","flowerHill","snowTree","fogHighway","fogRooftops","snowCity"],
-  nova:["fogHighway","fogRooftops","snowCity","deskGlow","snowVillage","fogPlaza","farmNight","snowRoad","snowTV"]};
+  nova:["fogHighway","fogRooftops","snowCity","deskGlow","snowVillage","fogPlaza","farmNight","snowRoad","snowTV","phoneFog","treeRoom","beachSign"]};
 const SCENE_ALIAS={mallFountain:["mall",{fountain:1}],stairsUp:["stairs",{up:1}],corridorBack:["corridor",{back:1}],hillsRoad:["hills",{road:1}]};
 const sceneCache=new Map();
 function sceneOf(e,era){const k=(e.id||e.t)+"|"+era;if(sceneCache.has(k))return sceneCache.get(k);const tl=(e.t+" "+(e.p||"")).toLowerCase();let s=null;
